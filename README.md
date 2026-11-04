@@ -226,7 +226,6 @@ These are starter values I wrote so the site looks complete. Please check them:
 
 - [ ] **Contact details** (`hugo.toml`): the phone `(509) 555-0123` and email `hello@boxandbully.com` are placeholders.
 - [ ] **Formspree endpoint** in `hugo.toml` (`your-form-id` is a placeholder).
-- [ ] **Good Dog link** (`gooddog` in `hugo.toml`) currently points to `https://www.gooddog.com/`. Replace it with Rachel's breeder profile URL.
 - [ ] **Parent dogs:** names come from the brief, but the breed, role (stud or dam), and temperament text are guesses. Each file has a `# TODO` comment.
 - [ ] **Puppies:** names, colors, notes, and statuses are placeholders. Update them, or delete the sample files in `content/puppies/`.
 - [ ] **What's included** (FAQ), **health guarantee** (`health.md`), and **vet check / vaccines** wording: confirm with Rachel. Edit the `[Rachel: ...]` notes.

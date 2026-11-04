@@ -18,7 +18,7 @@ We're happy to share the results with you, and to walk through what they mean fo
 
 ## Good Dog screened
 
-Our breeding program is listed on [Good Dog](https://www.gooddog.com/), a breeder-screening resource that helps families find responsible breeders.
+Our breeding program is listed on [Good Dog](https://www.gooddog.com/breeders/box-and-bully-estates-boxers-and-old-english-bulldogs-washington), a breeder-screening resource that helps families find responsible breeders.
 
 ## Limited registration
 
