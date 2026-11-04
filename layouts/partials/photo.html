@@ -1,0 +1,55 @@
+{{- /*
+  Responsive photo. Usage:
+
+  {{ partial "photo.html" (dict
+      "src"   "/images/parents/harley.jpg"   ; required. Files live in assets/images/
+      "alt"   "Harley, fawn Boxer stud"      ; required for real photos. "" if decorative
+      "ratio" "4 / 5"                        ; optional, default 4 / 5
+      "sizes" "(min-width: 900px) 40vw, 100vw" ; optional, tells the browser how wide the image shows
+      "eager" true                           ; optional, load immediately (use for the hero only)
+  ) }}
+
+  What it does:
+  - Hugo converts the photo to WebP and JPEG at 480, 800, and 1200 px wide.
+    The browser downloads only the size that fits the screen.
+  - If the file is missing, it shows a labeled placeholder box instead,
+    so pages never break while photos are still on the way.
+*/ -}}
+
+{{- $path := strings.TrimPrefix "/" (.src | default "") }}
+{{- $ratio := .ratio | default "4 / 5" }}
+{{- $sizes := .sizes | default "100vw" }}
+{{- $alt := .alt | default "" }}
+{{- $cls := .class | default "" }}
+{{- $loading := cond (.eager | default false) "eager" "lazy" }}
+{{- $img := resources.Get $path }}
+
+{{- if $img }}
+  {{- $widths := slice 480 800 1200 }}
+  {{- $webp := slice }}
+  {{- $jpg := slice }}
+  {{- range $widths }}
+    {{- $webp = $webp | append (printf "%s %dw" ($img.Resize (printf "%dx webp" .)).RelPermalink .) }}
+    {{- $jpg = $jpg | append (printf "%s %dw" ($img.Resize (printf "%dx jpg" .)).RelPermalink .) }}
+  {{- end }}
+  {{- $fallback := $img.Resize "800x jpg" }}
+
+  <picture class="photo {{ $cls }}" style="aspect-ratio: {{ $ratio }};">
+    <source type="image/webp" srcset="{{ delimit $webp ", " }}" sizes="{{ $sizes }}">
+    <img
+      src="{{ $fallback.RelPermalink }}"
+      srcset="{{ delimit $jpg ", " }}"
+      sizes="{{ $sizes }}"
+      width="{{ $fallback.Width }}"
+      height="{{ $fallback.Height }}"
+      alt="{{ $alt }}"
+      loading="{{ $loading }}"
+      decoding="async"
+      {{- if eq $loading "eager" }} fetchpriority="high"{{ end }}>
+  </picture>
+{{- else }}
+  {{- /* Placeholder: shown until the real photo is added to assets/images/ */ -}}
+  <div class="photo photo--empty {{ $cls }}" role="img" aria-label="Photo placeholder: {{ $path }}" style="aspect-ratio: {{ $ratio }};">
+    <span>Photo goes here<br><small>assets/{{ $path }}</small></span>
+  </div>
+{{- end }}

@@ -1,0 +1,33 @@
+{{- /* Individual puppy page. Text, photo, and status come from content/puppies/<name>.md */ -}}
+{{ define "main" }}
+{{- $labels := dict "available" "Available" "reserved" "Reserved" "went-home" "Went home" }}
+<article class="section">
+  <div class="container split">
+    {{- partial "photo.html" (dict
+        "src" .Params.image
+        "alt" .Params.image_alt
+        "ratio" "4 / 5"
+        "sizes" "(min-width: 900px) 45vw, 100vw") }}
+
+    <div>
+      <div class="tag-row" style="margin-bottom: 1rem;">
+        <span class="tag tag--{{ .Params.status }}">{{ index $labels .Params.status }}</span>
+      </div>
+      <h1>{{ .Title }}</h1>
+      <p class="card__meta" style="font-size: 1.0625rem; margin-bottom: 1.25rem;">{{ .Params.sex }} · {{ .Params.breed }} · {{ .Params.color }}</p>
+      {{- with .Params.note }}<p class="lead">{{ . }}</p>{{ end }}
+
+      <div class="prose">{{ .Content }}</div>
+
+      <div class="btn-row">
+        {{- if eq .Params.status "available" }}
+        <a class="btn btn--primary" href="/contact/?puppy={{ .Title | urlquery }}#inquire">Inquire about {{ .Title }}</a>
+        {{- else if eq .Params.status "reserved" }}
+        <a class="btn btn--outline" href="/contact/?puppy={{ .Title | urlquery }}#inquire">Ask about the waitlist</a>
+        {{- end }}
+        <a class="btn btn--outline" href="/puppies/">All puppies</a>
+      </div>
+    </div>
+  </div>
+</article>
+{{ end }}

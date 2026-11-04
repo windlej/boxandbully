@@ -1,0 +1,67 @@
+{{- /*
+  Default layout for standard pages (About, Health, Process, FAQ, Thanks, Dog and Puppy pages).
+
+  Optional front matter:
+  - image / image_alt : shows a photo next to the text
+  - steps             : list of {title, text} rendered as numbered steps (Process page)
+  - faqs              : list of {question, answer} rendered as an accordion (FAQ page)
+  - inquiry: true     : adds the inquiry challenge and form (Contact page)
+*/ -}}
+{{ define "main" }}
+<article>
+  <section class="section">
+    <div class="container">
+      <header class="section__head">
+        <h1>{{ .Title }}</h1>
+        {{- with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+      </header>
+
+      {{- with .Params.image }}
+      <div class="split">
+        <div class="prose">{{ $.Content }}</div>
+        {{- partial "photo.html" (dict "src" . "alt" $.Params.image_alt "ratio" ($.Params.ratio | default "4 / 5") "sizes" "(min-width: 900px) 45vw, 100vw") }}
+      </div>
+      {{- else }}
+      <div class="prose">{{ .Content }}</div>
+      {{- end }}
+    </div>
+  </section>
+
+  {{- with .Params.steps }}
+  <section class="section section--soft">
+    <div class="container">
+      <ol class="steps">
+        {{- range $i, $step := . }}
+        <li>
+          <span class="steps__num" aria-hidden="true">{{ add $i 1 }}</span>
+          <div>
+            <h3>{{ $step.title }}</h3>
+            <p>{{ $step.text }}</p>
+          </div>
+        </li>
+        {{- end }}
+      </ol>
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with .Params.faqs }}
+  <section class="section">
+    <div class="container">
+      <div class="faq">
+        {{- range . }}
+        <details>
+          <summary>{{ .question }}</summary>
+          <div>{{ .answer | markdownify }}</div>
+        </details>
+        {{- end }}
+      </div>
+    </div>
+  </section>
+  {{- end }}
+
+  {{- if .Params.inquiry }}
+    {{- partial "inquiry.html" . }}
+  {{- end }}
+</article>
+{{ end }}

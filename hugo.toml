@@ -1,0 +1,94 @@
+# Box and Bully Estates — Hugo configuration
+# Docs: https://gohugo.io/configuration/
+#
+# Everything you're likely to edit (phone, email, form ID, social links, deposit)
+# lives in the [params] block below.
+
+baseURL = "https://boxandbully.com/"
+languageCode = "en-US"
+title = "Box and Bully Estates"
+
+# No tag/category pages or RSS for a site this small.
+disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = true
+enableGitInfo = false
+
+# Image processing: photos in assets/images/ are converted to WebP and JPEG at several widths.
+[imaging]
+  quality = 82
+  resampleFilter = "lanczos"
+  anchor = "smart"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      # Keep raw HTML in Markdown disabled. Layout HTML lives in layouts/.
+      unsafe = false
+
+[params]
+  # --- Business ---
+  tagline = "Home-raised Boxers & Olde English Bulldogges"
+  description = "Box and Bully Estates is a small, home-based kennel in Medical Lake, WA (Spokane area) raising purebred German-line Boxers (AKC) and Olde English Bulldogges. Health tested for DM and ARVC. All dogs live in the home."
+  breeder = "Rachel P."
+  location = "Medical Lake, WA"
+
+  # --- Contact (TODO: replace with real details) ---
+  email = "hello@boxandbully.com"
+  phone = "(509) 555-0123"
+  phonehref = "+15095550123"
+
+  # --- Inquiry form: Formspree (https://formspree.io) ---
+  # Create a free form, then paste its endpoint here, e.g. https://formspree.io/f/abcdwxyz
+  formspree = "https://formspree.io/f/your-form-id"
+
+  # --- Money (shown on the Puppies and Process pages) ---
+  deposit = "$540"
+  pricerange = "$3,500–$4,500"
+  responsetime = "usually within a day"
+
+  # --- Links ---
+  facebook = "https://www.facebook.com/boxandbullyestates"
+  instagram = "https://www.instagram.com/boxandbully"
+  # TODO: replace with Rachel's direct Good Dog breeder profile URL
+  gooddog = "https://www.gooddog.com/"
+
+# Main navigation. Order = weight. Add or remove items here.
+[[menus.main]]
+  name = "Home"
+  url = "/"
+  weight = 10
+
+[[menus.main]]
+  name = "About"
+  url = "/about/"
+  weight = 20
+
+[[menus.main]]
+  name = "Our Dogs"
+  url = "/dogs/"
+  weight = 30
+
+[[menus.main]]
+  name = "Puppies"
+  url = "/puppies/"
+  weight = 40
+
+[[menus.main]]
+  name = "Health"
+  url = "/health/"
+  weight = 50
+
+[[menus.main]]
+  name = "Process"
+  url = "/process/"
+  weight = 60
+
+[[menus.main]]
+  name = "FAQ"
+  url = "/faq/"
+  weight = 70
+
+[[menus.main]]
+  name = "Contact"
+  url = "/contact/"
+  weight = 80

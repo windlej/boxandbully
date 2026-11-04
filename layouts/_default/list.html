@@ -1,0 +1,12 @@
+{{- /* Fallback list layout. Dogs and Puppies have their own list templates. */ -}}
+{{ define "main" }}
+<section class="section">
+  <div class="container">
+    <header class="section__head">
+      <h1>{{ .Title }}</h1>
+      {{- with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+    </header>
+    <div class="prose">{{ .Content }}</div>
+  </div>
+</section>
+{{ end }}

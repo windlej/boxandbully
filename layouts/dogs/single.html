@@ -1,0 +1,29 @@
+{{- /* Individual parent-dog page. Text and photo come from content/dogs/<name>.md */ -}}
+{{ define "main" }}
+<article class="section">
+  <div class="container split">
+    {{- partial "photo.html" (dict
+        "src" .Params.image
+        "alt" .Params.image_alt
+        "ratio" "4 / 5"
+        "sizes" "(min-width: 900px) 45vw, 100vw") }}
+
+    <div>
+      <p class="eyebrow">{{ .Params.role }} · {{ .Params.breed }}</p>
+      <h1>{{ .Title }}</h1>
+      {{- with .Params.temperament }}<p class="lead">{{ . }}</p>{{ end }}
+
+      <div class="tag-row" style="margin-bottom: 1.5rem;">
+        <span class="tag tag--health">{{ .Params.health | default "DM & ARVC tested" }}</span>
+      </div>
+
+      <div class="prose">{{ .Content }}</div>
+
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/puppies/">See available puppies</a>
+        <a class="btn btn--outline" href="/dogs/">Back to our dogs</a>
+      </div>
+    </div>
+  </div>
+</article>
+{{ end }}

@@ -1,0 +1,109 @@
+{{- /*
+  Home page. Sections, top to bottom:
+  1. Hero (big photo, headline, primary CTA)
+  2. Short kennel intro
+  3. Available puppies teaser (pulls from content/puppies/ automatically)
+  4. Trust signals
+  5. Soft secondary CTA to About and Health
+
+  Hero text, images, and intro live in content/_index.md front matter.
+*/ -}}
+{{ define "main" }}
+
+{{- /* Available puppies, sorted by weight, first three only */ -}}
+{{- $available := (where (where .Site.RegularPages "Section" "puppies") "Params.status" "available").ByWeight }}
+
+{{/* 1. Hero */}}
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="hero__media">
+      {{- partial "photo.html" (dict
+          "src" .Params.hero_image
+          "alt" .Params.hero_alt
+          "ratio" "4 / 5"
+          "sizes" "(min-width: 900px) 50vw, 100vw"
+          "eager" true) }}
+    </div>
+
+    <div class="hero__copy">
+      <p class="eyebrow">{{ .Params.eyebrow }}</p>
+      <h1>{{ .Params.hero_title | default .Title }}</h1>
+      <p class="lead">{{ .Params.hero_text }}</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/puppies/">See Available Puppies</a>
+        <a class="btn btn--outline" href="/contact/#inquire">Inquire About a Puppy</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{/* 2. Intro */}}
+<section class="section section--soft">
+  <div class="container split">
+    <div class="prose">
+      <p class="eyebrow">Welcome</p>
+      {{ .Content }}
+      <p><a href="/about/">Read our story &rarr;</a></p>
+    </div>
+    {{- partial "photo.html" (dict
+        "src" .Params.intro_image
+        "alt" .Params.intro_alt
+        "ratio" "4 / 5"
+        "sizes" "(min-width: 900px) 45vw, 100vw") }}
+  </div>
+</section>
+
+{{/* 3. Puppies teaser */}}
+<section class="section" aria-labelledby="teaser-heading">
+  <div class="container">
+    <header class="section__head">
+      <p class="eyebrow">Puppies</p>
+      <h2 id="teaser-heading">Currently available</h2>
+      <p class="lead">Limited numbers, so when a puppy is gone, it's gone. Each one is raised in our home with daily handling and socialization.</p>
+    </header>
+
+    {{- with $available }}
+    <ul class="card-grid" role="list">
+      {{- range first 3 . }}
+      <li>{{ partial "puppy-card.html" . }}</li>
+      {{- end }}
+    </ul>
+    {{- else }}
+    <div class="callout">
+      <p>No puppies are available right now. Ask Rachel about the waitlist for a future litter.</p>
+      <p><a class="btn btn--outline" href="/contact/?puppy=Waitlist#inquire">Join the waitlist</a></p>
+    </div>
+    {{- end }}
+
+    <div class="btn-row" style="margin-top: 2rem;">
+      <a class="btn btn--outline" href="/puppies/">See all puppies</a>
+      <a class="btn btn--outline" href="/dogs/">Meet our parent dogs</a>
+    </div>
+  </div>
+</section>
+
+{{/* 4. Trust signals */}}
+<section class="section" aria-labelledby="trust-heading">
+  <div class="container">
+    <header class="section__head">
+      <p class="eyebrow">Why families choose us</p>
+      <h2 id="trust-heading">Small, home-raised, and health-tested</h2>
+    </header>
+    {{- partial "trust-signals.html" . }}
+  </div>
+</section>
+
+{{/* 5. Soft secondary CTA */}}
+<section class="section section--sage band">
+  <div class="container">
+    <h2>New here?</h2>
+    <p class="lead">Learn how we raise our puppies, what we test for, and what happens from first hello to pickup.</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="/about/">Meet Rachel</a>
+      <a class="btn btn--outline" href="/health/">Health &amp; testing</a>
+      <a class="btn btn--outline" href="/process/">How it works</a>
+    </div>
+  </div>
+</section>
+
+{{ end }}

@@ -1,0 +1,24 @@
+{{- /*
+  Card for a parent dog. Used on the Our Dogs page.
+  Expects a page from content/dogs/. Edit the text in that page's front matter.
+*/ -}}
+<article class="card">
+  <a href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+    {{- partial "photo.html" (dict
+        "src" .Params.image
+        "alt" .Params.image_alt
+        "ratio" "4 / 5"
+        "sizes" "(min-width: 1000px) 30vw, (min-width: 640px) 50vw, 100vw") }}
+  </a>
+  <div class="card__body">
+    <p class="card__meta">{{ .Params.role }} · {{ .Params.breed }}</p>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p>{{ .Params.temperament }}</p>
+    <div class="tag-row">
+      <span class="tag tag--health">{{ .Params.health | default "DM & ARVC tested" }}</span>
+    </div>
+    <div class="card__actions">
+      <a class="btn btn--outline btn--block" href="{{ .RelPermalink }}">Meet {{ .Title }}</a>
+    </div>
+  </div>
+</article>

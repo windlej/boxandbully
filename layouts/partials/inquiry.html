@@ -1,0 +1,120 @@
+{{- /*
+  Inquiry block: a simple human challenge, then the inquiry form and direct contact details.
+
+  How it works:
+  1. The visitor answers a breed question. The correct buttons have data-correct="true".
+  2. A correct answer hides the challenge and reveals #inquiry-panel.
+  3. Phone and email are inside the panel, so they stay out of sight until the challenge is passed.
+     Visitors without JavaScript see the contact details in <noscript>.
+
+  This is light gating to deter bots, not security. Form submissions go to Formspree.
+  Edit the question, answers, and options below.
+*/ -}}
+
+<section id="inquire" class="section section--soft" aria-labelledby="inquire-heading">
+  <div class="container">
+    <header class="section__head">
+      <p class="eyebrow">Inquire</p>
+      <h2 id="inquire-heading">Tell Rachel you're interested</h2>
+      <p class="lead">Rachel reads every inquiry herself. Responses are {{ .Site.Params.responsetime }}.</p>
+    </header>
+
+    <div class="challenge" data-challenge>
+      <p><strong>One quick question first</strong>, to keep the inbox free of bots.</p>
+      <p id="challenge-question" class="challenge__question">Which of these is a common Boxer coat color?</p>
+
+      <div class="challenge__options" role="group" aria-labelledby="challenge-question">
+        {{- /* data-correct="true" marks an accepted answer. Fawn and brindle are both correct. */ -}}
+        <button type="button" class="btn btn--outline" data-answer data-correct="true">Fawn</button>
+        <button type="button" class="btn btn--outline" data-answer data-correct="true">Brindle</button>
+        <button type="button" class="btn btn--outline" data-answer data-correct="false">Merle</button>
+        <button type="button" class="btn btn--outline" data-answer data-correct="false">Blue</button>
+      </div>
+
+      <p class="challenge__feedback" data-feedback aria-live="polite"></p>
+
+      <noscript>
+        <p>Turn on JavaScript to open the inquiry form, or reach Rachel directly:</p>
+        <ul class="contact-methods">
+          <li>Phone: <a href="tel:{{ .Site.Params.phonehref }}">{{ .Site.Params.phone }}</a></li>
+          <li>Email: <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></li>
+        </ul>
+      </noscript>
+    </div>
+
+    {{- /* Hidden until the challenge is passed. JavaScript removes the hidden attribute. */ -}}
+    <div id="inquiry-panel" class="inquiry-panel" hidden tabindex="-1">
+      <h3>Thanks! Here's how to reach Rachel.</h3>
+      <ul class="contact-methods">
+        <li>Call or text: <a href="tel:{{ .Site.Params.phonehref }}">{{ .Site.Params.phone }}</a></li>
+        <li>Email: <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></li>
+      </ul>
+
+      <h3>Or send a note</h3>
+      <p id="inquiry-puppy-note" class="muted" hidden></p>
+
+      {{- /*
+        Formspree endpoint is set in hugo.toml (params.formspree).
+        _next sends visitors to the thank-you page after submitting.
+        _gotcha is Formspree's honeypot field: keep it hidden.
+      */ -}}
+      <form class="form" action="{{ .Site.Params.formspree }}" method="POST">
+        <input type="hidden" name="_next" value="{{ "thanks/" | absURL }}">
+        <input type="hidden" name="_subject" value="New inquiry from boxandbully.com">
+        <input type="hidden" name="puppy" id="inquiry-puppy" value="">
+
+        <div class="hp" aria-hidden="true">
+          <label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <div class="field">
+          <label for="inquiry-name">Your name</label>
+          <input id="inquiry-name" name="name" type="text" autocomplete="name" required>
+        </div>
+
+        <div class="field">
+          <label for="inquiry-email">Email</label>
+          <input id="inquiry-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+        </div>
+
+        <div class="field">
+          <label for="inquiry-phone">Phone <span class="muted">(optional)</span></label>
+          <input id="inquiry-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+        </div>
+
+        <div class="field">
+          <label for="inquiry-interest">What are you looking for?</label>
+          <select id="inquiry-interest" name="interest">
+            <option value="Puppy">A puppy</option>
+            <option value="Waitlist">Waitlist for a future litter</option>
+            <option value="Adult dog">An adult dog</option>
+            <option value="Not sure yet">Not sure yet</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="inquiry-pickup">Pickup preference</label>
+          <select id="inquiry-pickup" name="pickup">
+            <option value="Medical Lake">Medical Lake</option>
+            <option value="Spokane Airport (GEG)">Spokane Airport (GEG)</option>
+            <option value="Kennewick meetup">Kennewick meetup</option>
+            <option value="Arranged transport">Arranged transport</option>
+            <option value="Not sure yet">Not sure yet</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="inquiry-message">Tell us about your family and what you're hoping for</label>
+          <textarea id="inquiry-message" name="message" rows="5"></textarea>
+          <p class="hint">Nothing here commits you to anything. There's no deposit until you choose a puppy.</p>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--block">Tell Rachel you're interested</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+{{- with resources.Get "js/inquire.js" | resources.Minify | resources.Fingerprint }}
+<script src="{{ .RelPermalink }}" defer></script>
+{{- end }}

@@ -1,0 +1,32 @@
+{{- /*
+  Card for a puppy. Used on the Puppies page and the home page teaser.
+  Expects a page from content/puppies/. Status comes from the front matter:
+  "available", "reserved", or "went-home".
+*/ -}}
+{{- $labels := dict "available" "Available" "reserved" "Reserved" "went-home" "Went home" }}
+<article class="card">
+  <a href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+    {{- partial "photo.html" (dict
+        "src" .Params.image
+        "alt" .Params.image_alt
+        "ratio" "4 / 5"
+        "sizes" "(min-width: 1000px) 30vw, (min-width: 640px) 50vw, 100vw") }}
+  </a>
+  <div class="card__body">
+    <div class="tag-row">
+      <span class="tag tag--{{ .Params.status }}">{{ index $labels .Params.status }}</span>
+    </div>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p class="card__meta">{{ .Params.sex }} · {{ .Params.breed }} · {{ .Params.color }}</p>
+    <p>{{ .Params.note }}</p>
+    <div class="card__actions">
+      {{- if eq .Params.status "available" }}
+        <a class="btn btn--primary btn--block" href="/contact/?puppy={{ .Title | urlquery }}#inquire">Inquire about {{ .Title }}</a>
+      {{- else if eq .Params.status "reserved" }}
+        <a class="btn btn--outline btn--block" href="/contact/?puppy={{ .Title | urlquery }}#inquire">Ask about the waitlist</a>
+      {{- else }}
+        <a class="btn btn--outline btn--block" href="/contact/#inquire">Ready for your own puppy?</a>
+      {{- end }}
+    </div>
+  </div>
+</article>

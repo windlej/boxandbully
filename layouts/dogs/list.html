@@ -1,0 +1,31 @@
+{{- /* Our Dogs page: grid of parent-dog cards. Add a dog by adding a file in content/dogs/. */ -}}
+{{ define "main" }}
+<section class="section">
+  <div class="container">
+    <header class="section__head">
+      <p class="eyebrow">The family</p>
+      <h1>{{ .Title }}</h1>
+      {{- with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+    </header>
+
+    <div class="prose">{{ .Content }}</div>
+
+    <ul class="card-grid" role="list" style="margin-top: 2.5rem;">
+      {{- range .Pages.ByWeight }}
+      <li>{{ partial "dog-card.html" . }}</li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--sage band">
+  <div class="container">
+    <h2>Want to know how they live?</h2>
+    <p class="lead">Every dog here lives in our home. Learn about our health testing and how we raise puppies.</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="/health/">Health &amp; testing</a>
+      <a class="btn btn--outline" href="/contact/#inquire">Ask about a puppy</a>
+    </div>
+  </div>
+</section>
+{{ end }}
