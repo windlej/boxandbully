@@ -49,8 +49,7 @@ enableGitInfo = false
   # --- Links ---
   facebook = "https://www.facebook.com/boxandbullyestates"
   instagram = "https://www.instagram.com/boxandbully"
-  # TODO: replace with Rachel's direct Good Dog breeder profile URL
-  gooddog = "https://www.gooddog.com/"
+  gooddog = "https://www.gooddog.com/breeders/box-and-bully-estates-boxers-and-old-english-bulldogs-washington"
 
 # Main navigation. Order = weight. Add or remove items here.
 [[menus.main]]
