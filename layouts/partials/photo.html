@@ -34,7 +34,7 @@
   {{- end }}
   {{- $fallback := $img.Resize "800x jpg" }}
 
-  <picture class="photo {{ $cls }}" style="aspect-ratio: {{ $ratio }};">
+  <picture class="photo {{ $cls }}" style="{{ printf "aspect-ratio: %s;" $ratio | safeCSS }}">
     <source type="image/webp" srcset="{{ delimit $webp ", " }}" sizes="{{ $sizes }}">
     <img
       src="{{ $fallback.RelPermalink }}"
@@ -49,7 +49,7 @@
   </picture>
 {{- else }}
   {{- /* Placeholder: shown until the real photo is added to assets/images/ */ -}}
-  <div class="photo photo--empty {{ $cls }}" role="img" aria-label="Photo placeholder: {{ $path }}" style="aspect-ratio: {{ $ratio }};">
+  <div class="photo photo--empty {{ $cls }}" role="img" aria-label="Photo placeholder: {{ $path }}" style="{{ printf "aspect-ratio: %s;" $ratio | safeCSS }}">
     <span>Photo goes here<br><small>assets/{{ $path }}</small></span>
   </div>
 {{- end }}
