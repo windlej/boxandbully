@@ -2,7 +2,7 @@
 # TODO: starter text. Verify role, breed, and temperament.
 title: "Harley"
 weight: 1
-role: "Stud"
+role: "Dam"
 breed: "German-line Boxer (AKC)"
 image: "/images/parents/harley.jpg"
 image_alt: "Harley, Boxer stud"

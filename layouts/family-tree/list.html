@@ -1,0 +1,193 @@
+{{ define "main" }}
+<section class="section">
+  <div class="container">
+    <header class="section__head">
+      <p class="eyebrow">Lineage</p>
+      <h1>{{ .Title }}</h1>
+      {{- with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+    </header>
+    <div class="prose" style="margin-bottom: 2rem;">{{ .Content }}</div>
+
+    {{- /* Build data for the interactive tree. */ -}}
+    {{- $dogs := where .Site.RegularPages "Section" "dogs" }}
+    {{- $dogData := slice }}
+    {{- range $dogs }}
+      {{- $dogData = $dogData | append (dict
+          "slug" .File.ContentBaseName
+          "name" .Title
+          "role" (.Params.role | default "")
+          "breed" (.Params.breed | default "")
+          "image" (.Params.image | default "")
+          "url" .RelPermalink
+      ) }}
+    {{- end }}
+
+    {{- $puppies := where .Site.RegularPages "Section" "puppies" }}
+    {{- $litterSlugs := slice }}
+    {{- range $puppies }}
+      {{- if .Params.litter }}
+        {{- if not (in $litterSlugs .Params.litter) }}
+          {{- $litterSlugs = $litterSlugs | append .Params.litter }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+
+    {{- $litters := slice }}
+    {{- range $litterSlugs }}
+      {{- $slug := . }}
+      {{- $litterPuppies := where $puppies "Params.litter" $slug }}
+      {{- $dam := "" }}
+      {{- $sire := "" }}
+      {{- with (index $litterPuppies 0) }}
+        {{- $dam = .Params.dam }}
+        {{- $sire = .Params.sire }}
+      {{- end }}
+      {{- $pupData := slice }}
+      {{- range $litterPuppies }}
+        {{- $pupData = $pupData | append (dict
+            "slug" .File.ContentBaseName
+            "name" .Title
+            "sex" (.Params.sex | default "")
+            "color" (.Params.color | default "")
+            "breed" (.Params.breed | default "")
+            "status" (.Params.status | default "")
+            "image" (.Params.image | default "")
+            "url" .RelPermalink
+        ) }}
+      {{- end }}
+      {{- $litters = $litters | append (dict
+          "slug" $slug
+          "dam" ($dam | default "")
+          "sire" ($sire | default "")
+          "puppies" $pupData
+      ) }}
+    {{- end }}
+
+    {{- $familyData := dict "dogs" $dogData "litters" $litters }}
+
+    <script type="application/json" id="family-data">{{ $familyData | jsonify | safeJS }}</script>
+
+    <div id="family-tree" class="family-tree" aria-label="Family tree"></div>
+
+    <style>
+      .family-tree { margin-top: 1.5rem; }
+      .tree-root, .tree-children { list-style: none; padding-left: 1.75rem; margin: 0.35rem 0; }
+      .tree-root { padding-left: 0; }
+      .tree-node { margin: 0.45rem 0; }
+      .tree-toggle {
+        background: var(--c-bg-soft); border: 1px solid var(--c-taupe); border-radius: 4px;
+        width: 1.6rem; height: 1.6rem; cursor: pointer; margin-right: 0.5rem;
+        font-size: 0.85rem; line-height: 1; vertical-align: middle;
+      }
+      .tree-toggle:hover { background: var(--c-sage-light); }
+      .tree-row { display: inline-flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; vertical-align: middle; }
+      .tree-row img { width: 2.25rem; height: 2.25rem; border-radius: 50%; object-fit: cover; border: 1px solid var(--c-taupe); }
+      .tree-puppy a { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+      .tree-puppy a img { width: 2rem; height: 2rem; border-radius: 4px; }
+      .tree-name { font-weight: 600; color: var(--c-forest); }
+      .tree-meta { color: var(--c-olive); font-size: 0.85rem; }
+      .tree-view { font-size: 0.8rem; margin-left: 0.5rem; }
+      .tree-children { display: none; }
+      .tree-children.open { display: block; }
+      .tree-empty { color: var(--c-olive); font-style: italic; }
+    </style>
+
+    <script>
+      (function () {
+        var raw = document.getElementById('family-data');
+        if (!raw) return;
+        var data = JSON.parse(raw.textContent);
+        var dogsBySlug = {};
+        (data.dogs || []).forEach(function (d) { dogsBySlug[d.slug] = d; });
+
+        function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c];
+        }); }
+        function titleCase(s) { return String(s).replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }); }
+        function imgTag(src, alt) {
+          if (!src) return '';
+          return '<img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async">';
+        }
+
+        function makeToggle(li, childUl) {
+          var btn = document.createElement('button');
+          btn.className = 'tree-toggle';
+          btn.type = 'button';
+          btn.setAttribute('aria-expanded', 'false');
+          btn.textContent = '\u25B8';
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var open = childUl.classList.toggle('open');
+            btn.textContent = open ? '\u25BE' : '\u25B8';
+            btn.setAttribute('aria-expanded', String(open));
+          });
+          li.insertBefore(btn, li.firstChild);
+        }
+
+        function renderPuppy(p) {
+          var li = document.createElement('li');
+          li.className = 'tree-node tree-puppy';
+          li.innerHTML = '<a href="' + esc(p.url) + '" class="tree-link">' +
+            imgTag(p.image, p.name) +
+            '<span class="tree-name">' + esc(p.name) + '</span>' +
+            '<span class="tree-meta">' + esc(p.sex) + ' \u00B7 ' + esc(p.color) + ' \u00B7 ' + esc(p.status) + '</span>' +
+            '</a>';
+          return li;
+        }
+
+        function renderLitter(lit) {
+          var li = document.createElement('li');
+          li.className = 'tree-node tree-litter';
+          var dam = dogsBySlug[lit.dam] || null;
+          var sire = dogsBySlug[lit.sire] || null;
+          var damName = dam ? dam.name : lit.dam;
+          var sireName = sire ? sire.name : lit.sire;
+          var label = titleCase(lit.slug);
+          li.innerHTML = '<div class="tree-row">' +
+            '<strong class="tree-name">' + esc(label) + '</strong>' +
+            '<span class="tree-meta">' + esc(sireName) + ' \u00D7 ' + esc(damName) + ' \u00B7 ' + (lit.puppies ? lit.puppies.length : 0) + ' puppies</span>' +
+            '</div>';
+          var ul = document.createElement('ul');
+          ul.className = 'tree-children';
+          (lit.puppies || []).forEach(function (p) { ul.appendChild(renderPuppy(p)); });
+          li.appendChild(ul);
+          if (ul.children.length) makeToggle(li, ul);
+          return li;
+        }
+
+        function renderDog(dog) {
+          var li = document.createElement('li');
+          li.className = 'tree-node tree-dog';
+          li.innerHTML = '<div class="tree-row">' +
+            imgTag(dog.image, dog.name) +
+            '<strong class="tree-name">' + esc(dog.name) + '</strong>' +
+            '<span class="tree-meta">' + esc(dog.role) + (dog.breed ? ' \u00B7 ' + esc(dog.breed) : '') + '</span>' +
+            '<a class="tree-view" href="' + esc(dog.url) + '">View</a>' +
+            '</div>';
+          var ul = document.createElement('ul');
+          ul.className = 'tree-children';
+          (data.litters || []).forEach(function (lit) {
+            if (lit.dam === dog.slug || lit.sire === dog.slug) {
+              ul.appendChild(renderLitter(lit));
+            }
+          });
+          li.appendChild(ul);
+          if (ul.children.length) makeToggle(li, ul);
+          return li;
+        }
+
+        var root = document.getElementById('family-tree');
+        if (!root) return;
+        if (!data.dogs || !data.dogs.length) {
+          root.innerHTML = '<p class="tree-empty">No dogs yet.</p>';
+          return;
+        }
+        var ul = document.createElement('ul');
+        ul.className = 'tree-root';
+        data.dogs.forEach(function (d) { ul.appendChild(renderDog(d)); });
+        root.appendChild(ul);
+      })();
+    </script>
+  </div>
+</section>
+{{ end }}

@@ -68,6 +68,11 @@ enableGitInfo = false
   weight = 30
 
 [[menus.main]]
+  name = "Family Tree"
+  url = "/family-tree/"
+  weight = 35
+
+[[menus.main]]
   name = "Puppies"
   url = "/puppies/"
   weight = 40
