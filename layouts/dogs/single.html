@@ -14,6 +14,7 @@
       {{- with .Params.temperament }}<p class="lead">{{ . }}</p>{{ end }}
 
       <div class="tag-row" style="margin-bottom: 1.5rem;">
+        {{- if .Params.retired }}<span class="tag tag--retired">Retired</span>{{ end }}
         <span class="tag tag--health">{{ .Params.health | default "DM & ARVC tested" }}</span>
       </div>
 

@@ -15,6 +15,7 @@
     <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
     <p>{{ .Params.temperament }}</p>
     <div class="tag-row">
+      {{- if .Params.retired }}<span class="tag tag--retired">Retired</span>{{ end }}
       <span class="tag tag--health">{{ .Params.health | default "DM & ARVC tested" }}</span>
     </div>
     <div class="card__actions">

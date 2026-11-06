@@ -3,6 +3,7 @@
 title: "Finley"
 weight: 6
 role: "Dam"
+retired: true        # Removed from breeding; previous litters can be added later.
 breed: "German-line Boxer (AKC)"
 image: "/images/parents/finley.jpg"
 image_alt: "Finley, Boxer dam"

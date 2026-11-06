@@ -464,6 +464,7 @@ p { margin: 0 0 1.1em; }
 .tag--reserved { background: var(--c-taupe); color: var(--c-forest); }
 .tag--went-home { background: var(--c-bg-wash); color: var(--c-olive); border: 1px solid var(--c-taupe); }
 .tag--health { background: var(--c-bg-wash); color: var(--c-dark-olive); }
+.tag--retired { background: var(--c-taupe); color: var(--c-forest); }
 
 /* --------------------------------------------------------------------------
    10. Process steps
