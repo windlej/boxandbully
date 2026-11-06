@@ -3,11 +3,11 @@
 title: "Millie"
 weight: 5
 role: "Dam"
-breed: "German-line Boxer (AKC)"
+breed: "Olde English Bulldogge"
 image: "/images/parents/millie.jpg"
-image_alt: "Millie, Boxer dam"
-temperament: "Warm, attentive, and a wonderful mom. Millie is gentle with puppies and steady in the house."
+image_alt: "Millie, Olde English Bulldogge dam"
+temperament: "Easygoing and affectionate, with a quiet confidence. Millie loves a lap and a sunny spot."
 health: "DM & ARVC tested"
 ---
 
-Millie is the heart of her litters. She's devoted, calm, and patient, and she passes those qualities on. [Rachel: add details about Millie here.]
+Millie is a laid-back, affectionate dam with a steady temperament. She raises confident, people-loving puppies. [Rachel: add details about Millie here.]

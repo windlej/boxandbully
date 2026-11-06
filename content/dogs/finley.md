@@ -3,11 +3,11 @@
 title: "Finley"
 weight: 6
 role: "Dam"
-breed: "Olde English Bulldogge"
+breed: "German-line Boxer (AKC)"
 image: "/images/parents/finley.jpg"
-image_alt: "Finley, Olde English Bulldogge dam"
-temperament: "Easygoing and affectionate, with a quiet confidence. Finley loves a lap and a sunny spot."
+image_alt: "Finley, Boxer dam"
+temperament: "Warm, attentive, and a wonderful mom. Finley is gentle with puppies and steady in the house."
 health: "DM & ARVC tested"
 ---
 
-Finley is a laid-back, affectionate dam with a steady temperament. She raises confident, people-loving puppies. [Rachel: add details about Finley here.]
+Finley is the heart of her litters. She's devoted, calm, and patient, and she passes those qualities on. [Rachel: add details about Finley here.]
