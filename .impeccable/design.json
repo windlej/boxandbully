@@ -1,0 +1,399 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-06T18:12:59Z",
+  "title": "Design System: Box and Bully Estates",
+  "extensions": {
+    "colorMeta": {
+      "umber": {
+        "role": "primary",
+        "displayName": "Deep Umber",
+        "canonical": "#582F0E",
+        "tonalRamp": [
+          "#170600",
+          "#391F0C",
+          "#5F3C22",
+          "#875B3B",
+          "#A68066",
+          "#C7A792",
+          "#E2C8B7",
+          "#FAE7DA"
+        ]
+      },
+      "saddle": {
+        "role": "primary",
+        "displayName": "Saddle Brown",
+        "canonical": "#7F4F24",
+        "tonalRamp": [
+          "#180600",
+          "#3B1F04",
+          "#613B18",
+          "#8A5A30",
+          "#A97F5D",
+          "#C9A68B",
+          "#E4C8B2",
+          "#FCE7D7"
+        ]
+      },
+      "golden": {
+        "role": "secondary",
+        "displayName": "Golden Straw",
+        "canonical": "#936639",
+        "tonalRamp": [
+          "#170700",
+          "#392003",
+          "#5F3C17",
+          "#875B2F",
+          "#A7815D",
+          "#C7A78B",
+          "#E2C9B2",
+          "#FAE7D6"
+        ]
+      },
+      "tan": {
+        "role": "neutral",
+        "displayName": "Weathered Tan",
+        "canonical": "#A68A64",
+        "tonalRamp": [
+          "#130900",
+          "#32230D",
+          "#564123",
+          "#7B613D",
+          "#9C8567",
+          "#BDAB92",
+          "#DACBB8",
+          "#F5E9DB"
+        ]
+      },
+      "taupe": {
+        "role": "neutral",
+        "displayName": "Pale Taupe",
+        "canonical": "#B6AD90",
+        "tonalRamp": [
+          "#0E0B03",
+          "#2B2617",
+          "#4B452F",
+          "#6E664B",
+          "#908972",
+          "#B4AE9B",
+          "#D2CEBF",
+          "#EEEBE0"
+        ]
+      },
+      "sage-light": {
+        "role": "secondary",
+        "displayName": "Morning Sage",
+        "canonical": "#C2C5AA",
+        "tonalRamp": [
+          "#0B0C04",
+          "#26281A",
+          "#454734",
+          "#666851",
+          "#898B77",
+          "#AEB09F",
+          "#CECFC2",
+          "#EBECE2"
+        ]
+      },
+      "sage": {
+        "role": "secondary",
+        "displayName": "Field Sage",
+        "canonical": "#A4AC86",
+        "tonalRamp": [
+          "#0A0D02",
+          "#252914",
+          "#43482C",
+          "#636A47",
+          "#878D6F",
+          "#ACB199",
+          "#CCD0BD",
+          "#EAEDDF"
+        ]
+      },
+      "olive": {
+        "role": "secondary",
+        "displayName": "Olive Leaf",
+        "canonical": "#656D4A",
+        "tonalRamp": [
+          "#0A0D02",
+          "#252915",
+          "#42492D",
+          "#636B48",
+          "#868D70",
+          "#ABB199",
+          "#CCD0BD",
+          "#E9EDDF"
+        ]
+      },
+      "dark-olive": {
+        "role": "secondary",
+        "displayName": "Deep Olive",
+        "canonical": "#414833",
+        "tonalRamp": [
+          "#0A0C05",
+          "#24281C",
+          "#424836",
+          "#626A54",
+          "#868C79",
+          "#ABB1A1",
+          "#CBD0C3",
+          "#E9EDE3"
+        ]
+      },
+      "forest": {
+        "role": "secondary",
+        "displayName": "Pine Forest",
+        "canonical": "#333D29",
+        "tonalRamp": [
+          "#090D05",
+          "#23291C",
+          "#404837",
+          "#5F6A55",
+          "#838D7A",
+          "#A9B1A2",
+          "#CAD0C4",
+          "#E8EDE4"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#FBF8F1",
+        "tonalRamp": [
+          "#0C0B09",
+          "#282623",
+          "#474540",
+          "#686660",
+          "#8B8984",
+          "#AFAEA9",
+          "#CFCDCA",
+          "#ECEBE8"
+        ]
+      },
+      "paper-soft": {
+        "role": "neutral",
+        "displayName": "Oat Paper",
+        "canonical": "#F3EFE3",
+        "tonalRamp": [
+          "#0C0B07",
+          "#282620",
+          "#48453D",
+          "#69665C",
+          "#8C8980",
+          "#B0AEA7",
+          "#CFCEC8",
+          "#ECEBE7"
+        ]
+      },
+      "sage-wash": {
+        "role": "neutral",
+        "displayName": "Sage Wash",
+        "canonical": "#E7E8DA",
+        "tonalRamp": [
+          "#0B0C07",
+          "#272720",
+          "#45463C",
+          "#66675B",
+          "#898A80",
+          "#AEAFA6",
+          "#CECEC8",
+          "#EBECE6"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream on Dark",
+        "canonical": "#F4EFE2",
+        "tonalRamp": [
+          "#0D0B07",
+          "#292620",
+          "#48453C",
+          "#6A665B",
+          "#8D897F",
+          "#B1AEA6",
+          "#D0CDC7",
+          "#EDEBE6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "H1 and the wordmark; one per page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "H2 section titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "H3 card, step, and compact section titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose and interface copy; 42rem measure."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase eyebrows and footer headings."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "state-color",
+        "value": "150ms ease",
+        "purpose": "Background, color, and border transitions on interactive states."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "900px"
+      },
+      {
+        "name": "xl",
+        "value": "1000px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single most important action in a view: inquire, see puppies, submit.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">See available puppies</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.75rem 1.5rem;border:2px solid transparent;border-radius:10px;font-family:Rubik, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;font-size:1rem;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease;background:#582F0E;color:#F4EFE2;}.ds-btn-primary:hover{background:#7F4F24;}.ds-btn-primary:focus-visible{outline:3px solid #936639;outline-offset:3px;}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A supporting filled action; used sparingly alongside a primary button.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">Join the waitlist</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.75rem 1.5rem;border:2px solid transparent;border-radius:10px;font-family:Rubik, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;font-size:1rem;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease;background:#656D4A;color:#F4EFE2;}.ds-btn-secondary:hover{background:#414833;}.ds-btn-secondary:focus-visible{outline:3px solid #936639;outline-offset:3px;}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "The default secondary action: transparent with a golden border.",
+      "html": "<button class=\"ds-btn-outline\" type=\"button\">Inquire about a puppy</button>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.75rem 1.5rem;border:2px solid transparent;border-radius:10px;font-family:Rubik, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;font-size:1rem;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease;background:transparent;color:#582F0E;border-color:#936639;}.ds-btn-outline:hover{background:#F3EFE3;border-color:#7F4F24;color:#7F4F24;}.ds-btn-outline:focus-visible{outline:3px solid #936639;outline-offset:3px;}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Single-line inquiry input with a warm paper fill and golden focus ring.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Your name</span><input class=\"ds-input\" type=\"text\" placeholder=\"Jordan Rivera\"></label>",
+      "css": ".ds-field{display:grid;gap:.4rem;font-family:Rubik, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;}.ds-field-label{font-size:1rem;font-weight:500;color:#333D29;}.ds-input{width:100%;min-height:48px;padding:.7rem .9rem;font:inherit;font-size:1rem;color:#333D29;background:#FBF8F1;border:1.5px solid #B6AD90;border-radius:10px;}.ds-input:focus{outline:3px solid #936639;outline-offset:1px;border-color:#936639;}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "One horizontal band of links; scrollable on phones, centered at 900px.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Example\"><a class=\"is-current\" href=\"#\">Home</a><a href=\"#\">About</a><a href=\"#\">Our Dogs</a><a href=\"#\">Puppies</a></nav>",
+      "css": ".ds-nav{display:flex;gap:.25rem;overflow-x:auto;padding:.25rem 0;font-family:Rubik, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;scrollbar-width:none;}.ds-nav::-webkit-scrollbar{display:none;}.ds-nav a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem .875rem;border-radius:10px;color:#414833;font-size:1rem;font-weight:500;text-decoration:none;white-space:nowrap;}.ds-nav a:hover{background:#F3EFE3;color:#582F0E;}.ds-nav a.is-current{background:#C2C5AA;color:#582F0E;font-weight:600;}"
+    },
+    {
+      "name": "Status Tag",
+      "kind": "chip",
+      "refersTo": "tag-available",
+      "description": "Pill that carries a puppy's status; color varies by state.",
+      "html": "<span class=\"ds-tag\">Available</span>",
+      "css": ".ds-tag{display:inline-flex;align-items:center;min-height:2rem;padding:.25rem .75rem;border-radius:999px;background:#A4AC86;color:#333D29;font-family:Rubik, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;font-size:.875rem;font-weight:600;}"
+    },
+    {
+      "name": "Dog / Puppy Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Oat Paper card with a flush 4:5 photo, status tag, and bottom-anchored action.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-photo\" aria-hidden=\"true\">Photo</div><div class=\"ds-card-body\"><span class=\"ds-card-tag\">Available</span><h3 class=\"ds-card-title\"><a href=\"#\">Harley</a></h3><p class=\"ds-card-meta\">Female · Boxer · Fawn</p><p class=\"ds-card-note\">Calm, people-oriented, and raised in the home.</p><a class=\"ds-card-action\" href=\"#\">Inquire about Harley</a></div></article>",
+      "css": ".ds-card{overflow:hidden;background:#F3EFE3;border:1px solid #B6AD90;border-radius:12px;font-family:Rubik, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:#414833;transition:border-color .15s ease;}.ds-card:hover{border-color:#936639;}.ds-card-photo{aspect-ratio:4/5;display:grid;place-items:center;background:#C2C5AA;color:#333D29;font-size:.875rem;}.ds-card-body{display:flex;flex-direction:column;gap:.5rem;padding:1.25rem 1.25rem 1.5rem;}.ds-card-tag{align-self:flex-start;display:inline-flex;align-items:center;min-height:2rem;padding:.25rem .75rem;border-radius:999px;background:#A4AC86;color:#333D29;font-size:.875rem;font-weight:600;}.ds-card-title{margin:0;font-size:1.25rem;font-weight:600;line-height:1.15;}.ds-card-title a{color:#582F0E;text-decoration:none;}.ds-card-title a:hover{color:#7F4F24;text-decoration:underline;}.ds-card-meta{margin:0;font-size:.9375rem;font-weight:500;color:#656D4A;}.ds-card-note{margin:0;font-size:.9375rem;}.ds-card-action{margin-top:.75rem;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem 1rem;border:2px solid #936639;border-radius:10px;color:#582F0E;font-size:.9375rem;font-weight:600;text-decoration:none;}.ds-card-action:hover{background:#FBF8F1;border-color:#7F4F24;color:#7F4F24;}"
+    },
+    {
+      "name": "Trust Signal",
+      "kind": "custom",
+      "description": "Four-up reassurance block separated by a 4px golden left rule, never a shadow.",
+      "html": "<div class=\"ds-trust\"><strong>Home-raised only</strong><p>Every puppy is raised in our house, not in a kennel run.</p></div>",
+      "css": ".ds-trust{padding:1.25rem 1.25rem 1.25rem 1.5rem;background:#F3EFE3;border-left:4px solid #936639;border-radius:10px;font-family:Rubik, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;}.ds-trust strong{display:block;margin-bottom:.25rem;font-size:1.125rem;font-weight:600;color:#582F0E;}.ds-trust p{margin:0;font-size:.9375rem;color:#656D4A;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Kitchen-Table Kennel",
+    "overview": "The site should feel like being welcomed into a warm, well-kept home by someone who knows her dogs and answers questions plainly. Surfaces are paper, not screens: warm off-white grounds, leather-and-timber ink, sage from the fields around Medical Lake. Density is comfortable and readable rather than airy or editorial; every page gives real photographs and plain prose room to breathe, then offers one clear, low-pressure next step.\n\nThe aesthetic is built on restraint with warmth. Planes separate through tonal shifts and hairline borders, never shadows or glass. Type is a single friendly sans whose hierarchy comes from weight and size, not a second display face. Photography is documentary and in-home: real dogs, real litters, real places — framed consistently at 4:5 so the grid stays calm.\n\nConfirmed rejections: luxury-breeder gloss, marketplace urgency devices, clinical veterinary coldness, generic pet-store branding, and the cool gray / purple-gradient vocabulary of AI-generated SaaS. The design should never feel like it is selling; it should feel like it is showing.",
+    "keyCharacteristics": [
+      "Warm paper ground, woodland ink, sage accents",
+      "Flat tonal layering: background shifts and 1px borders instead of shadows",
+      "One friendly sans (Rubik) with weight-driven hierarchy",
+      "Real photography in consistent 4:5 frames",
+      "Generous 48px targets and 42rem prose measures",
+      "Quiet motion: 150ms color transitions only, reduced-motion respected"
+    ],
+    "rules": [
+      {
+        "name": "The Warm Paper Rule",
+        "body": "Large surfaces are never pure white or pure black. The page ground is Warm Paper; the darkest surface is Pine Forest.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tan Is Decorative Rule",
+        "body": "Weathered Tan and Pale Taupe never carry small text on Warm Paper. They are for borders, dividers, and decorative icons only.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Voice Rule",
+        "body": "One typeface across the whole site. If emphasis is needed, change weight and size — never introduce a display face.",
+        "section": "typography"
+      },
+      {
+        "name": "The 1180 Rule",
+        "body": "Content never exceeds 1180px; prose never exceeds 42rem. Wide layouts get more columns, not longer lines.",
+        "section": "layout"
+      },
+      {
+        "name": "The Alternating Ground Rule",
+        "body": "Section bands alternate between Warm Paper, Oat Paper, Sage Wash, and Morning Sage. Never stack two identical grounds without a heading or layout change to mark the seam.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Surfaces are flat at rest and on hover. Never add shadows, glows, blurs, or glass effects; separate planes with background and border instead.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Soft Corner Rule",
+        "body": "10px for controls, 12px for containers, pill for status. No 0px corners and no 20px+ blobs.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do define new colors, radii, and spacing in :root and consume the tokens everywhere.",
+      "Do separate planes with Warm Paper / Oat Paper / Sage Wash / Morning Sage and 1px Weathered Tan borders.",
+      "Do keep one Deep Umber primary action per view and make every other action outline.",
+      "Do keep 48px touch targets (44px compact) and 42rem prose measures.",
+      "Do use 4:5 photo frames and real in-home photography; label placeholders instead of stretching stock.",
+      "Do use text-wrap: balance on headings and honor prefers-reduced-motion.",
+      "Do keep status language plain: Available, Reserved, Went home."
+    ],
+    "donts": [
+      "Don't add shadows, glows, glassmorphism, gradients, or purple/blue AI palettes.",
+      "Don't use Weathered Tan or Pale Taupe for small text on Warm Paper.",
+      "Don't use pure white (#fff) or pure black (#000) for large surfaces.",
+      "Don't introduce a second typeface or set body copy in all caps.",
+      "Don't use urgency devices: countdowns, \"only X left\", sale banners, or pressure badges.",
+      "Don't invent testimonials, awards, health results, pricing, or contact details in visual mockups.",
+      "Don't exceed 1180px content width or the 42rem prose measure.",
+      "Don't use stock or generic puppy imagery where a real dog or place photo exists."
+    ]
+  }
+}
